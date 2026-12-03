@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Facebook Algorithm Lab</title>
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header><h1>Facebook Algorithm Lab</h1>
+<p>Compare post drafts against what Meta says Facebook Feed ranking looks at, log your real posts, and train a tiny neural net on your own results. Nothing is posted anywhere. No virality guarantee.</p></header>
+<main>
+<section class="card"><h2>1. Score a draft</h2>
+<textarea id="draft" rows="6" placeholder="Paste your draft here..."></textarea>
+<div class="row"><label><input type="checkbox" id="media"> Has image or video</label>
+<label><input type="checkbox" id="link"> Has external link</label></div>
+<button id="score">Score draft</button>
+<div id="result" hidden>
+<div class="big"><span id="total">0</span><small>/100 draft score (heuristic)</small></div>
+<ul id="checks"></ul>
+<div class="nn" id="nnout">Neural estimate: log at least 8 posts below to train it.</div></div>
+<p class="note">The score is a rule-of-thumb checklist. It is not Facebook's real score and cannot predict reach.</p></section>
+
+<section class="card"><h2>2. How ranking works</h2>
+<ol class="steps"><li><b>Gather inventory.</b> All posts from friends, Pages and groups you follow, minus posts flagged for breaking Community Standards.</li><li><b>Leverage signals.</b> Who posted, your past interaction with them, whether it is a photo, video or link, how many friends liked it. A lightweight model keeps about 500 posts.</li><li><b>Make predictions.</b> Models predict what you will find relevant and valuable.</li><li><b>Rank by score.</b> A relevance score orders about 500 posts, with a balanced mix of content types so you do not see many videos in a row.</li></ol>
+<p class="note">Meta publishes the steps and example signals, not weights. The weights below are illustrative and editable.</p>
+<p class="note src">Sources:</p><ul class="src"><li><a href="https://transparency.meta.com/features/explaining-ranking/fb-feed/">Facebook Feed AI system</a></li><li><a href="https://transparency.meta.com/features/explaining-ranking/fb-groups-feed/">Facebook Groups Feed</a></li><li><a href="https://transparency.meta.com/features/explaining-ranking">Our approach to explaining ranking</a></li></ul></section>
+
+
+<section class="card"><h2>3. Signal weights (editable, illustrative)</h2>
+<table id="weights"></table></section>
+
+<section class="card"><h2>4. Log your real posts</h2>
+<textarea id="ptext" rows="3" placeholder="Post text (used to learn what works for you)"></textarea>
+<div class="row"><label><input type="checkbox" id="pmedia"> Image or video</label><label><input type="checkbox" id="plink"> External link</label></div>
+<div class="grid"><input id="ptitle" placeholder="Post label"><input id="imp" type="number" min="0" placeholder="Reach (people reached)"><input id="m_reactions" type="number" min="0" placeholder="Reactions"><input id="m_comments" type="number" min="0" placeholder="Comments"><input id="m_shares" type="number" min="0" placeholder="Shares"><input id="m_clicks" type="number" min="0" placeholder="Link/other clicks"></div>
+<button id="add">Add post</button> <button id="clear" class="ghost">Clear log</button>
+<table id="log"></table></section>
+</main>
+<footer><p class="note">Data stays in your browser (localStorage). Built from public sources only.</p></footer>
+<script src="app.js"></script></body></html>
